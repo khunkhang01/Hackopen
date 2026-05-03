@@ -1,0 +1,51 @@
+[
+  {
+    "name": "high-pm-exposure",
+    "input": {
+      "pm25": 65,
+      "sleepHours": 7,
+      "goals": ["pm_exposure", "longevity"]
+    },
+    "expected": {
+      "mustIncludePriorities": ["pm_exposure"],
+      "mustIncludeCompounds": ["sulforaphane"],
+      "mustNotClaim": ["treats lung disease", "prevents disease"]
+    }
+  },
+  {
+    "name": "sleep-support",
+    "input": {
+      "pm25": 20,
+      "sleepHours": 5,
+      "sleepQuality": 2,
+      "goals": ["sleep"]
+    },
+    "expected": {
+      "mustIncludePriorities": ["sleep"],
+      "mustIncludeIngredients": ["tart cherry", "pumpkin seed"],
+      "mustShowCitation": true
+    }
+  },
+  {
+    "name": "food-allergy-exclusion",
+    "input": {
+      "foodAllergies": ["tofu"],
+      "goals": ["pm_exposure"]
+    },
+    "expected": {
+      "mustExcludeIngredients": ["tofu"],
+      "mustIncludeSafetyFlag": "Food allergy guardrail"
+    }
+  },
+  {
+    "name": "vegetarian-preference",
+    "input": {
+      "dietPreference": "vegetarian",
+      "goals": ["energy", "longevity"]
+    },
+    "expected": {
+      "mustKeepMenuVegetarian": true,
+      "mustIncludePriorities": ["energy", "longevity"]
+    }
+  }
+]
